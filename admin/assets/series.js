@@ -1,0 +1,9 @@
+(function(){'use strict';document.addEventListener('DOMContentLoaded',function(){
+var list=document.getElementById('iskra-tm-exceptions'),add=document.getElementById('iskra-tm-add-exception'),tpl=document.getElementById('iskra-tm-exception-template');if(!list||!add||!tpl)return;
+var words=window.iskraTmSeriesLabels||{};function syncRow(row){var action=row.querySelector('select[name="iskra_tm_exception_action[]"]');if(!action)return;var changing=action.value==='change';row.classList.toggle('is-change',changing);row.querySelectorAll('.iskra-tm-override').forEach(function(field){field.hidden=!changing;});var b=row.querySelector('.iskra-tm-ex-remove');if(b)b.textContent=changing?(words.reset||'Reset changes'):(words.restore||'Restore training');var help=row.querySelector('.iskra-tm-ex-feedback');if(help)help.textContent=changing?(words.changed||'Only this date will use the changed details.'):(words.cancelled||'This date will be shown as Cancelled in the public calendar.');}
+function syncAll(){list.querySelectorAll('.iskra-tm-ex-row').forEach(syncRow);}
+add.addEventListener('click',function(){list.appendChild(tpl.content.cloneNode(true));syncAll();});
+list.addEventListener('change',function(e){if(e.target.matches('select[name="iskra_tm_exception_action[]"]'))syncRow(e.target.closest('.iskra-tm-ex-row'));});
+list.addEventListener('click',function(e){var btn=e.target.closest('.iskra-tm-ex-remove');if(!btn)return;var row=btn.closest('.iskra-tm-ex-row');if(row)row.remove();});
+var rep=document.getElementById('iskra_tm_repeat'),until=document.getElementById('iskra_tm_until');function sync(){var weekly=rep&&rep.value==='weekly';if(until){until.required=weekly;until.closest('p').hidden=!weekly;}var box=document.getElementById('iskra_tm_exceptions_box');if(box)box.style.display=weekly?'':'none';}if(rep){rep.addEventListener('change',sync);sync();}syncAll();
+});})();

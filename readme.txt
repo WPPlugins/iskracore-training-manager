@@ -1,0 +1,81 @@
+=== IskraCore Training Manager ===
+Contributors: amdateam
+Tags: training calendar, sports, scheduling, fitness, events
+Requires at least: 6.2
+Requires PHP: 7.4
+Tested up to: 7.1
+Stable tag: 1.0.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Manage public training schedules with a responsive calendar, recurring weekly sessions, sport filters and individual date exceptions.
+
+== Description ==
+
+IskraCore Training Manager lets clubs and coaches publish training sessions directly from their WordPress dashboard. Add a title, description, date, start/end time, coach, location and sport category. Optionally repeat a training each week until a chosen date.
+
+Display a calendar with month, week and list views. Visitors can filter by sport, see details and show or hide cancelled sessions. A single weekly occurrence can be cancelled or have its time, coach or location changed without affecting the rest of the series.
+
+The plugin runs on your WordPress installation. Training data is stored in your WordPress database; the Free plugin does not require an account or communicate training data to an external IskraCore service.
+
+== Installation ==
+
+1. Upload the plugin ZIP in Plugins > Add New > Upload Plugin, or install through the WordPress Plugin Directory.
+2. Activate IskraCore Training Manager.
+3. Go to Training Manager > All Trainings > Add New Training.
+4. Enter the training details and publish.
+5. Add the `[iskracore_training_calendar]` shortcode to a page.
+
+== Frequently Asked Questions ==
+
+= Does the calendar work without any paid add-on? =
+
+Yes. Training creation, recurring sessions, calendar views, filters and date exceptions are included in this plugin.
+
+= How do I display the calendar? =
+
+Add `[iskracore_training_calendar]` to a page or post. Use `[iskracore_training_calendar view="week"]` for a weekly default view, or `view="list"` for the list view. Use `wide="no"` to keep the calendar within the theme content width.
+
+= Can I cancel one training in a weekly series? =
+
+Yes. Edit the training and use the Individual dates section to cancel one occurrence, then update the training. You can restore it later without changing the rest of the series.
+
+= Where is information stored? =
+
+Training schedules are stored in your site's WordPress posts and metadata. The public calendar retrieves published sessions via a read-only REST endpoint on the same site. No external account is required.
+
+= Does deactivation erase training data? =
+
+No. Deactivating the plugin does not remove posts or training metadata.
+
+== Changelog ==
+
+= 1.0.1 =
+* Make training editor labels and recurring-series controls translatable.
+* Preserve published training title and description when an invalid schedule is submitted.
+* Reject invalid exception changes without partially saving schedule metadata.
+* Finalize WordPress.org documentation and release metadata.
+
+
+= 1.0.0 =
+* Initial public release with monthly, weekly and list calendars.
+* Weekly training series, sport filters, and per-date cancellation or updates.
+* Standalone Free plugin; no external service required.
+
+= 0.5.4 =
+* Fix Plugin Check readme header and clarify translation loading.
+* Sanitize session exception form fields after the verified editor nonce.
+
+
+= 0.5.2 =
+* Prepared standalone Free package and updated public documentation.
+* Prevented invalid new training schedules from being published.
+* Removed development and add-on status messaging from the Free dashboard.
+
+= 0.5.1 =
+* Added weekly date cancellations, overrides and public sport filters.
+* Improved calendar layout for responsive themes.
+
+== Source Code ==
+
+Human-readable PHP, JavaScript and CSS files are included in this plugin. No compilation, bundling or minification step is required to reproduce the distributed assets. No external JavaScript or CSS libraries are bundled.
