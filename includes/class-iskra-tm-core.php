@@ -30,6 +30,7 @@ final class Iskra_TM_Core {
         // WP replaces plugin files without necessarily running activation hooks.
         add_action( 'init', array( __CLASS__, 'maybe_seed_sports' ), 20 );
         Iskra_TM_Calendar::init();
+        Iskra_TM_Details::init();
         if ( is_admin() ) {
             require_once ISKRA_TM_PATH . 'admin/class-iskra-tm-admin.php';
             Iskra_TM_Admin::init();

@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-/** Public calendar (Free). Does not expose members or non-public posts. */
+/** Public calendar (Free). Excludes non-public and password-protected trainings. */
 final class Iskra_TM_Calendar {
     public static function init() {
         add_shortcode( 'iskracore_training_calendar', array( __CLASS__, 'shortcode' ) );
@@ -35,6 +35,8 @@ final class Iskra_TM_Calendar {
         $query = new WP_Query( array(
             'post_type' => Iskra_TM_Trainings::TYPE,
             'post_status' => 'publish',
+            // Password-protected published posts are not publicly readable.
+            'has_password' => false,
             'posts_per_page' => 500,
             'no_found_rows' => true,
             'orderby' => 'ID',
@@ -53,6 +55,11 @@ final class Iskra_TM_Calendar {
         ) );
         $events = array();
         foreach ( $query->posts as $post ) {
+            // Defense in depth: never serialize protected content, even if another
+            // plugin modifies the query or a custom filter injects extra posts.
+            if ( 'publish' !== $post->post_status || ! empty( $post->post_password ) ) {
+                continue;
+            }
             $date = self::date( get_post_meta( $post->ID, $prefix . 'date', true ) );
             $from = get_post_meta( $post->ID, $prefix . 'start', true );
             $to = get_post_meta( $post->ID, $prefix . 'end', true );
@@ -90,7 +97,7 @@ final class Iskra_TM_Calendar {
                         'coach' => $effective_coach,
                         'location' => $effective_location,
                         'description' => wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 45 ),
-                        'url' => get_permalink( $post ),
+                        'url' => add_query_arg( 'iskra_tm_date', $d->format( 'Y-m-d' ), get_permalink( $post ) ),
                     );
                     if ( count( $events ) >= 1000 ) { break 2; }
                 }

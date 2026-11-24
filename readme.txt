@@ -4,7 +4,7 @@ Tags: training calendar, sports, scheduling, fitness, events
 Requires at least: 6.2
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,13 +42,24 @@ Yes. Edit the training and use the Individual dates section to cancel one occurr
 
 = Where is information stored? =
 
-Training schedules are stored in your site's WordPress posts and metadata. The public calendar retrieves published sessions via a read-only REST endpoint on the same site. No external account is required.
+Training schedules are stored in your site's WordPress posts and metadata. The public calendar retrieves published, non-password-protected sessions via a read-only REST endpoint on the same site. Password-protected, private and draft training details are not included in the calendar response. No external account is required.
 
 = Does deactivation erase training data? =
 
 No. Deactivating the plugin does not remove posts or training metadata.
 
 == Changelog ==
+
+= 1.0.3 =
+* Display a styled single-training details page with date, time, sport, coach, location and full description.
+* Link calendar sessions to their specific dates, including weekly schedule overrides and cancellation notices.
+* Render individual training pages through a dedicated template, eliminating duplicate titles and theme author metadata.
+* Preserve site header and footer for classic and block themes.
+
+
+= 1.0.2 =
+* Exclude password-protected trainings from the public calendar REST endpoint.
+* Add a second access guard before returning event content to public visitors.
 
 = 1.0.1 =
 * Make training editor labels and recurring-series controls translatable.
