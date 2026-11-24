@@ -1,0 +1,58 @@
+/* Training details inside the active WordPress theme; no external dependencies. */
+.iskra-tm-single{box-sizing:border-box;width:100%;max-width:880px;margin:0 auto 2.5rem;background:#fff;color:#17233f;border:1px solid #e1e7f0;border-radius:18px;overflow:hidden;box-shadow:0 14px 48px rgba(21,37,70,.08);font-family:inherit}
+.iskra-tm-single *{box-sizing:border-box}
+.iskra-tm-single-head{padding:32px 38px 26px;background:linear-gradient(115deg,#101e43,#243b83);color:#fff}
+.iskra-tm-single-eyebrow{display:block;color:#a9cbff;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:12px;margin-bottom:16px}
+.iskra-tm-single-sport,.iskra-tm-single-cancelled{display:inline-block;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700;margin:0 8px 13px 0;background:#d7f8e9;color:#086644}
+.iskra-tm-single-cancelled{background:#fee2e2;color:#991b1b}
+.iskra-tm-single-title{font-size:clamp(27px,4vw,40px)!important;font-weight:750!important;line-height:1.2!important;letter-spacing:-.035em;margin:0 0 10px!important;color:#fff!important}
+.iskra-tm-single-subtitle{color:#b9c9e6!important;margin:0!important;font-size:15px}
+.iskra-tm-single-body{padding:32px 38px 38px}
+.iskra-tm-single-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.iskra-tm-single-field{background:#f6f8fc;border:1px solid #e9edf5;border-radius:12px;padding:18px 20px;min-width:0}
+.iskra-tm-single-field-label{display:block;color:#687893;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:7px}
+.iskra-tm-single-field-value{display:block;font-size:17px;color:#152440;font-weight:650;overflow-wrap:anywhere}
+.iskra-tm-single-repeat{color:#536987;font-size:14px;margin:18px 0 0}
+.iskra-tm-single-description{border-top:1px solid #e8edf5;margin-top:28px;padding-top:22px;color:#33445f;line-height:1.65}
+.iskra-tm-single-description h3{margin:0 0 12px;color:#17233f;font-size:21px;font-weight:700}
+.iskra-tm-single-description p:last-child{margin-bottom:0}
+.iskra-tm-single-notice{border-radius:10px;background:#fff1f2;border:1px solid #fecdd3;padding:13px 16px;color:#9f1239;font-weight:700;margin:0 0 22px}
+@media(max-width:620px){.iskra-tm-single-head{padding:24px 22px}.iskra-tm-single-body{padding:24px 22px}.iskra-tm-single-grid{grid-template-columns:1fr}.iskra-tm-single-title{font-size:29px!important}}
+
+
+/* The details card owns the title and metadata on single training pages.
+   Hide duplicate headings/bylines supplied by common classic and block themes.
+   Scoped to this plugin's singular post type; the site header and other posts
+   are left untouched. */
+body.single-iskra_tm_training .entry-header,
+body.single-iskra_tm_training .entry-meta,
+body.single-iskra_tm_training .post-meta-wrapper,
+body.single-iskra_tm_training .post-meta-single,
+body.single-iskra_tm_training .post-meta-single-top,
+body.single-iskra_tm_training .post-meta-single-bottom,
+body.single-iskra_tm_training .post-author,
+body.single-iskra_tm_training .byline,
+body.single-iskra_tm_training .posted-on,
+body.single-iskra_tm_training .entry-footer,
+body.single-iskra_tm_training .post-meta,
+body.single-iskra_tm_training .wp-block-post-title,
+body.single-iskra_tm_training .wp-block-post-author,
+body.single-iskra_tm_training .wp-block-post-author-name,
+body.single-iskra_tm_training .wp-block-post-author-biography,
+body.single-iskra_tm_training .wp-block-post-date,
+body.single-iskra_tm_training .wp-block-post-terms,
+body.single-iskra_tm_training .wp-block-post-featured-image + .wp-block-post-title {
+  display:none!important;
+}
+
+/* Twenty Twenty and similar classic themes add a large top gap to the post
+   content even if their duplicated entry heading is hidden. Limit spacing
+   changes strictly to the Training Manager single-post view. */
+body.single-iskra_tm_training .post-inner { padding-top: 0 !important; }
+body.single-iskra_tm_training article .entry-content { margin-top: 0 !important; }
+body.single-iskra_tm_training .iskra-tm-single { margin-top: 0; }
+
+/* Dedicated theme-independent training details template. */
+.iskra-tm-training-main { width:100%; max-width:1080px; margin:0 auto; padding:42px 20px 65px; box-sizing:border-box; }
+.iskra-tm-training-main .iskra-tm-single { margin-top:0; margin-bottom:0; }
+@media(max-width:620px) { .iskra-tm-training-main {padding:22px 14px 45px;} }

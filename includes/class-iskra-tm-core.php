@@ -34,6 +34,7 @@ final class Iskra_TM_Core {
         if ( is_admin() ) {
             require_once ISKRA_TM_PATH . 'admin/class-iskra-tm-admin.php';
             Iskra_TM_Admin::init();
+            Iskra_TM_Upgrade::init();
         }
         do_action( 'iskra_tm_loaded', ISKRA_TM_VERSION );
     }

@@ -4,7 +4,7 @@ Tags: training calendar, sports, scheduling, fitness, events
 Requires at least: 6.2
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.0.3
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,8 @@ IskraCore Training Manager lets clubs and coaches publish training sessions dire
 Display a calendar with month, week and list views. Visitors can filter by sport, see details and show or hide cancelled sessions. A single weekly occurrence can be cancelled or have its time, coach or location changed without affecting the rest of the series.
 
 The plugin runs on your WordPress installation. Training data is stored in your WordPress database; the Free plugin does not require an account or communicate training data to an external IskraCore service.
+
+The free calendar and all of its scheduling features work without a license. Optional PRO capabilities (member management, registrations, attendance, reporting, and email notifications) are supplied by a separately distributed premium add-on. The Free plugin only displays information about those options and never locks its own features.
 
 == Installation ==
 
@@ -48,7 +50,29 @@ Training schedules are stored in your site's WordPress posts and metadata. The p
 
 No. Deactivating the plugin does not remove posts or training metadata.
 
+== Screenshots ==
+
+1. Public training calendar with month view, sport filtering and cancelled sessions.
+2. Training preview showing the selected date, time, coach and location.
+3. Dedicated Training Details page with complete session information.
+4. WordPress administration screen for managing training sessions.
+
 == Changelog ==
+
+= 1.0.5 =
+* Add a direct Buy PRO link to Freemius checkout on the optional premium preview screens.
+* Display six authentic screenshots of the separate PRO add-on on the Explore PRO page.
+* Display a relevant PRO screenshot on each informational feature preview page.
+* Keep all scheduling tools free; no premium feature implementations are bundled.
+
+
+= 1.0.4 =
+* Add a dedicated overview of optional premium capabilities inside Training Manager.
+* Show contextual preview pages for members, registrations, attendance, reporting and notifications when PRO is not active.
+* Keep all free features fully functional and exclude premium feature code from the Free plugin.
+* Defer navigation to the actual PRO modules when the licensed add-on is active.
+
+
 
 = 1.0.3 =
 * Display a styled single-training details page with date, time, sport, coach, location and full description.

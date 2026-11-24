@@ -24,6 +24,13 @@ final class Iskra_TM_Admin {
           <p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . Iskra_TM_Trainings::TYPE ) ); ?>"><?php esc_html_e( '+ Add Training', 'iskracore-training-manager' ); ?></a> <a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . Iskra_TM_Trainings::TYPE ) ); ?>"><?php esc_html_e( 'All Trainings', 'iskracore-training-manager' ); ?></a> <a class="button" href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=' . Iskra_TM_Trainings::TAX . '&post_type=' . Iskra_TM_Trainings::TYPE ) ); ?>"><?php esc_html_e( 'Sports', 'iskracore-training-manager' ); ?></a></p>
           <div style="background:#fff;border:1px solid #dcdcde;padding:20px;border-radius:8px;margin-top:20px"><h2><?php esc_html_e( 'Display your calendar', 'iskracore-training-manager' ); ?></h2><p><?php esc_html_e( 'Add this shortcode to any page or post:', 'iskracore-training-manager' ); ?> <code>[iskracore_training_calendar]</code></p><p><?php esc_html_e( 'The calendar displays published trainings and expands weekly schedules automatically.', 'iskracore-training-manager' ); ?></p></div>
           <p><em><?php esc_html_e( 'All training data stays in this website’s WordPress database.', 'iskracore-training-manager' ); ?></em></p>
+          <?php if ( current_user_can( 'manage_options' ) && ! ( class_exists( 'Iskra_TM_Pro_License', false ) && Iskra_TM_Pro_License::active() ) ) : ?>
+          <div style="background:#f6f8ff;border:1px solid #dfe6f3;padding:18px 20px;border-radius:8px;margin-top:20px">
+            <h2><?php esc_html_e( 'Explore optional PRO features', 'iskracore-training-manager' ); ?></h2>
+            <p><?php esc_html_e( 'Members, registrations, attendance, reporting and notifications are available in the separately installed PRO add-on.', 'iskracore-training-manager' ); ?></p>
+            <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=iskra-tm-explore-pro' ) ); ?>"><?php esc_html_e( 'View PRO features', 'iskracore-training-manager' ); ?></a>
+          </div>
+          <?php endif; ?>
           <?php do_action( 'iskra_tm_admin_overview_after_status' ); ?>
         </div>
         <?php
