@@ -38,16 +38,28 @@ final class Iskra_TM_Trainings {
             'exclude_from_search' => false,
             'show_in_rest' => true,
             'show_in_menu' => 'iskra-training-manager',
-            'supports' => array( 'title', 'editor' ),
+            'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail' ),
             'has_archive' => false,
             'rewrite' => array( 'slug' => 'training' ),
             'capability_type' => 'post',
             'map_meta_cap' => true,
         ) );
+        $admin_locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+        $german_sports = 0 === strpos( $admin_locale, 'de' );
         register_taxonomy( self::TAX, self::TYPE, array(
             'labels' => array(
-                'name' => __( 'Sports', 'iskracore-training-manager' ),
-                'singular_name' => __( 'Sport', 'iskracore-training-manager' ),
+                'name' => $german_sports ? 'Sportarten' : __( 'Sports', 'iskracore-training-manager' ),
+                'singular_name' => $german_sports ? 'Sportart' : __( 'Sport', 'iskracore-training-manager' ),
+                'menu_name' => $german_sports ? 'Sportarten' : __( 'Sports', 'iskracore-training-manager' ),
+                'all_items' => $german_sports ? 'Alle Sportarten' : 'All sports',
+                'edit_item' => $german_sports ? 'Sportart bearbeiten' : 'Edit sport',
+                'view_item' => $german_sports ? 'Sportart ansehen' : 'View sport',
+                'update_item' => $german_sports ? 'Sportart aktualisieren' : 'Update sport',
+                'add_new_item' => $german_sports ? 'Neue Sportart hinzufügen' : 'Add new sport',
+                'new_item_name' => $german_sports ? 'Name der neuen Sportart' : 'New sport name',
+                'search_items' => $german_sports ? 'Sportarten suchen' : 'Search sports',
+                'popular_items' => $german_sports ? 'Beliebte Sportarten' : 'Popular sports',
+                'not_found' => $german_sports ? 'Keine Sportarten gefunden' : 'No sports found',
             ),
             'public' => true,
             'show_ui' => true,
@@ -102,12 +114,39 @@ final class Iskra_TM_Trainings {
         printf( '<p><label for="iskra_tm_until"><strong>%s</strong></label><br><input id="iskra_tm_until" type="date" name="iskra_tm_until" value="%s"></p>', esc_html__( 'Repeat until (required for weekly)', 'iskracore-training-manager' ), esc_attr( self::value( $post->ID, 'until' ) ) );
         echo '<p class="description" style="grid-column:1/-1">' . esc_html__( 'Weekly repeat is stored as a series rule, not as duplicate posts. Each occurrence is displayed automatically in the public calendar. Time uses this site’s WordPress timezone.', 'iskracore-training-manager' ) . '</p>';
         echo '</div>';
+        // Presentation fields are optional; existing training dates and club data remain unchanged.
+        $display = self::value( $post->ID, 'detail_layout', 'editorial' );
+        $map_url = self::value( $post->ID, 'map_url' );
+        $custom_url = self::value( $post->ID, 'custom_details_url' );
+        echo '<div style="margin-top:22px;border-top:1px solid #dcdcde;padding-top:10px;max-width:920px">';
+        echo '<h3>' . esc_html__( 'Training page design', 'iskracore-training-manager' ) . '</h3>';
+        echo '<p><label for="iskra_tm_detail_layout"><strong>' . esc_html__( 'Display style', 'iskracore-training-manager' ) . '</strong></label><br>';
+        echo '<select name="iskra_tm_detail_layout" id="iskra_tm_detail_layout">';
+        foreach ( array( 'editorial' => __( 'Editorial — photo header and information sidebar', 'iskracore-training-manager' ), 'simple' => __( 'Simple — bright header and clean details', 'iskracore-training-manager' ) ) as $value => $label ) {
+            printf( '<option value="%s" %s>%s</option>', esc_attr( $value ), selected( $display, $value, false ), esc_html( $label ) );
+        }
+        echo '</select></p>';
+        printf( '<p><label for="iskra_tm_map_url"><strong>%s</strong></label><br><input type="url" name="iskra_tm_map_url" id="iskra_tm_map_url" value="%s" placeholder="https://maps.google.com/..." style="width:100%%;max-width:620px"></p>', esc_html__( 'Map link (optional)', 'iskracore-training-manager' ), esc_attr( $map_url ) );
+        printf( '<p><label for="iskra_tm_custom_details_url"><strong>%s</strong></label><br><input type="url" name="iskra_tm_custom_details_url" id="iskra_tm_custom_details_url" value="%s" placeholder="%s" style="width:100%%;max-width:620px"></p>', esc_html__( 'Custom details page on this site (optional)', 'iskracore-training-manager' ), esc_attr( $custom_url ), esc_attr( home_url( '/my-training-page/' ) ) );
+        echo '<p class="description">' . esc_html__( 'Leave the custom page URL empty for the automatic training page. Or create any WordPress Page with your own blocks and insert [iskra_tm_training_facts] where the selected session data should appear. The calendar will open your page and pass the training ID and date.', 'iskracore-training-manager' ) . '</p>';
+        echo '<p class="description">' . esc_html__( 'For the automatic page, add photos, links, schedules and files in the training description editor. Set a featured image and optional excerpt for the editorial header.', 'iskracore-training-manager' ) . '</p>';
+        $hero_id = absint( self::value( $post->ID, 'hero_image_id', 0 ) );
+        $image = $hero_id ? wp_get_attachment_image_url( $hero_id, 'medium' ) : '';
+        echo '<div class="iskra-tm-hero-picker" style="margin:20px 0">';
+        echo '<label><strong>' . esc_html__( 'Header photo (optional)', 'iskracore-training-manager' ) . '</strong></label><br>';
+        printf( '<input type="hidden" name="iskra_tm_hero_image_id" id="iskra_tm_hero_image_id" value="%d">', $hero_id );
+        printf( '<img id="iskra_tm_hero_preview" src="%s" alt="" style="%smax-width:230px;max-height:120px;object-fit:cover;display:block;margin:10px 0">', esc_url( $image ), $image ? '' : 'display:none;' );
+        echo '<button type="button" class="button" id="iskra_tm_choose_hero">' . esc_html__( 'Choose photo', 'iskracore-training-manager' ) . '</button> ';
+        echo '<button type="button" class="button" id="iskra_tm_remove_hero">' . esc_html__( 'Remove photo', 'iskracore-training-manager' ) . '</button>';
+        echo '</div></div>';
     }
     public static function admin_assets( $hook ) {
         $screen = get_current_screen();
         if ( ! $screen || self::TYPE !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) { return; }
         wp_enqueue_script( 'iskra-tm-admin-series', plugins_url( 'admin/assets/series.js', ISKRA_TM_FILE ), array(), ISKRA_TM_VERSION, true );
         wp_enqueue_style( 'iskra-tm-admin-series', plugins_url( 'admin/assets/series.css', ISKRA_TM_FILE ), array(), ISKRA_TM_VERSION );
+        wp_enqueue_media();
+        wp_enqueue_script( 'iskra-tm-detail-media', plugins_url( 'admin/assets/detail-media.js', ISKRA_TM_FILE ), array(), ISKRA_TM_VERSION, true );
         wp_localize_script( 'iskra-tm-admin-series', 'iskraTmSeriesLabels', array(
             'reset' => __( 'Reset changes', 'iskracore-training-manager' ),
             'restore' => __( 'Restore training', 'iskracore-training-manager' ),
@@ -256,6 +295,18 @@ final class Iskra_TM_Trainings {
             $val = isset( $_POST[ 'iskra_tm_' . $key ] ) && is_string( $_POST[ 'iskra_tm_' . $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'iskra_tm_' . $key ] ) ) : '';
             update_post_meta( $id, self::META . $key, $val );
         }
+        $layout = isset( $_POST['iskra_tm_detail_layout'] ) && is_string( $_POST['iskra_tm_detail_layout'] ) ? sanitize_key( wp_unslash( $_POST['iskra_tm_detail_layout'] ) ) : 'editorial';
+        update_post_meta( $id, self::META . 'detail_layout', in_array( $layout, array( 'editorial', 'simple' ), true ) ? $layout : 'editorial' );
+        $map = isset( $_POST['iskra_tm_map_url'] ) && is_string( $_POST['iskra_tm_map_url'] ) ? esc_url_raw( wp_unslash( $_POST['iskra_tm_map_url'] ), array( 'https', 'http' ) ) : '';
+        update_post_meta( $id, self::META . 'map_url', $map );
+        $custom = isset( $_POST['iskra_tm_custom_details_url'] ) && is_string( $_POST['iskra_tm_custom_details_url'] ) ? esc_url_raw( wp_unslash( $_POST['iskra_tm_custom_details_url'] ), array( 'https', 'http' ) ) : '';
+        $host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+        if ( $custom && $host !== strtolower( (string) wp_parse_url( $custom, PHP_URL_HOST ) ) ) {
+            $custom = ''; // Do not turn the calendar into an arbitrary off-site redirect.
+        }
+        update_post_meta( $id, self::META . 'custom_details_url', $custom );
+        $photo_id = isset( $_POST['iskra_tm_hero_image_id'] ) && is_scalar( $_POST['iskra_tm_hero_image_id'] ) ? absint( wp_unslash( $_POST['iskra_tm_hero_image_id'] ) ) : 0;
+        update_post_meta( $id, self::META . 'hero_image_id', $photo_id && wp_attachment_is_image( $photo_id ) ? $photo_id : 0 );
     }
     public static function columns( $cols ) {
         $cols['iskra_tm_when'] = __( 'Schedule', 'iskracore-training-manager' );

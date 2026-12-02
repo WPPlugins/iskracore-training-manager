@@ -72,3 +72,373 @@
 
 /* BUILD 05.1: cancelled dates remain visible unless visitors hide them. */
 .iskra-tm-calendar .iskra-tm-event.is-cancelled{background:#fff0f0;color:#9f3030;border-left-color:#d94343;opacity:.9}.iskra-tm-calendar .iskra-tm-event.is-cancelled .iskra-tm-event-title{text-decoration:line-through}.iskra-tm-calendar .iskra-tm-list-event.is-cancelled{background:#fff7f7;border-left-color:#d94343}.iskra-tm-calendar .iskra-tm-list-event.is-cancelled strong{text-decoration:line-through;color:#9f3030}.iskra-tm-event-status{font-size:10px;font-weight:700}.iskra-tm-dialog .iskra-tm-status,.iskra-tm-status{color:#b42323;font-weight:750;font-size:12px}.iskra-tm-cancelled-title{text-decoration:line-through}.iskra-tm-cancel-filter{display:inline-flex;align-items:center;gap:5px;color:#52647b;font-size:13px;cursor:pointer}.iskra-tm-filters{flex-wrap:wrap;align-items:center;gap:16px}.iskra-tm-cancel-filter input{accent-color:#2563eb;width:16px;height:16px;margin:0}
+
+/* v1.0.6: modern, theme-safe calendar styling and per-term accent colors. */
+.iskra-tm-calendar{--it-blue:#2458e8;--it-line:#e4ebf5;--it-text:#14233f;--it-muted:#61728b}
+.iskra-tm-wrap{border-radius:22px;border-color:#e2e8f4;box-shadow:0 20px 55px rgba(13,31,65,.09)}
+.iskra-tm-toolbar{background:linear-gradient(125deg,#fff 48%,#f8faff);padding:24px 26px}
+.iskra-tm-calendar .iskra-tm-toolbar button{border-radius:11px;transition:background .18s,transform .18s,border-color .18s}
+.iskra-tm-calendar .iskra-tm-toolbar button:hover{transform:translateY(-1px)}
+.iskra-tm-filters{background:#fbfcff!important;border-top:1px solid var(--it-line);padding:16px 26px!important}
+.iskra-tm-weekday{background:#f1f5fb;color:#657b9b}
+.iskra-tm-day{transition:background .18s}
+.iskra-tm-day:hover{background:#fcfdff}
+.iskra-tm-calendar .iskra-tm-event{
+  --sport-accent:#64748b;--sport-surface:#eef2f8;--sport-ink:#223350;
+  background:var(--sport-surface)!important;color:var(--sport-ink)!important;
+  border-left:3px solid var(--sport-accent)!important;
+  border-radius:9px;padding:8px 9px;margin:3px 0;transition:transform .16s,box-shadow .16s,filter .16s;
+}
+.iskra-tm-calendar .iskra-tm-event:hover{transform:translateY(-1px);filter:none;box-shadow:0 4px 12px rgba(18,34,68,.10)}
+.iskra-tm-calendar .iskra-tm-list-event{--sport-accent:#64748b;border-left-color:var(--sport-accent)!important;border-radius:12px;transition:background .16s,box-shadow .16s}
+.iskra-tm-calendar .iskra-tm-list-event:hover{box-shadow:0 5px 16px rgba(16,39,68,.07)}
+.iskra-tm-dialog{--sport-accent:#64748b;padding:0!important;max-width:580px;border:1px solid #e8edf5;border-radius:20px;box-shadow:0 32px 90px rgba(3,14,37,.36)}
+.iskra-tm-dialog-head{background:linear-gradient(125deg,#111f43,#243e82);color:white;padding:28px 32px 25px;border-top:4px solid var(--sport-accent)}
+.iskra-tm-dialog-head h3{color:#fff!important;margin:12px 38px 9px 0!important;font-size:clamp(23px,3vw,30px)!important}
+.iskra-tm-dialog-head .iskra-tm-dialog-date{color:#c6d6f5;margin:0!important;font-size:13px;font-weight:650}
+.iskra-tm-dialog-body{padding:25px 32px 32px}
+.iskra-tm-dialog .iskra-tm-pill{--sport-accent:#64748b;display:inline-flex;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.28);color:#fff!important;border-radius:999px;font-size:11px;padding:4px 11px}
+.iskra-tm-dialog-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.iskra-tm-dialog-data-item{background:#f5f7fb;padding:13px 15px;border:1px solid #e8edf5;border-radius:11px;min-width:0}
+.iskra-tm-dialog-data-item small{display:block;color:#64748b;font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.iskra-tm-dialog-data-item strong{display:block;overflow-wrap:anywhere;color:#192945;font-size:14px}
+.iskra-tm-dialog .iskra-tm-description{margin:0 0 15px!important;color:#42516c;line-height:1.75!important;overflow-wrap:anywhere}
+.iskra-tm-dialog .iskra-tm-details-link{background:#2563eb;padding:12px 19px;border-radius:10px;margin-top:8px;display:inline-flex}
+.iskra-tm-dialog .iskra-tm-close{position:absolute;z-index:3;top:17px;right:18px;color:#213150;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.13)}
+.iskra-tm-dialog .iskra-tm-close:hover{background:#e8efff}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled{background:#fff0f1!important;color:#a52a38!important;border-left-color:#e44c5d!important}
+@media(max-width:620px){.iskra-tm-dialog-head{padding:23px 23px 20px}.iskra-tm-dialog-body{padding:19px 22px 24px}.iskra-tm-dialog-data{grid-template-columns:1fr}}
+
+/* v1.0.7 — editorial redesign, based on the user's clean white month-grid reference.
+   All rules scoped to Training Manager so they do not affect WordPress or the PRO add-on. */
+.iskra-tm-calendar{
+ --it-ink:#111318;--it-muted:#757b85;--it-line:#e1e3e7;--it-blue:#111318;
+ width:100%;max-width:100%;font-family:inherit;color:#111318;
+}
+.iskra-tm-calendar .iskra-tm-wrap{background:#fcfcfb;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.iskra-tm-calendar .iskra-tm-intro{padding:42px 2px 20px;position:relative}
+.iskra-tm-calendar .iskra-tm-eyebrow{font-family:Georgia,serif;font-style:italic;font-size:12px;letter-spacing:0;color:#7a7c7b;margin-bottom:12px}
+.iskra-tm-calendar .iskra-tm-intro-title{margin:0!important;line-height:.99!important;font-size:clamp(38px,6.1vw,80px)!important;font-weight:850!important;letter-spacing:-.065em!important;color:#111!important;overflow-wrap:normal}
+.iskra-tm-calendar .iskra-tm-intro-month{display:block;color:#111}
+.iskra-tm-calendar .iskra-tm-intro-subtitle{display:block;color:#b9b9b8}
+.iskra-tm-calendar .iskra-tm-intro-meta{text-align:right;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#686b70;font-weight:700;margin:17px 0 0}
+.iskra-tm-calendar .iskra-tm-toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:transparent!important;border:0!important;border-bottom:1px solid #dfe1e3!important;padding:17px 0!important;box-shadow:none}
+.iskra-tm-calendar .iskra-tm-tools{justify-content:flex-start;display:flex;align-items:center;gap:5px}
+.iskra-tm-calendar .iskra-tm-period{font-size:12px!important;font-weight:850!important;letter-spacing:.05em!important;text-align:center!important;white-space:nowrap;margin:0!important;color:#18191c!important}
+.iskra-tm-calendar .iskra-tm-views{justify-content:flex-end;display:flex;align-items:center;gap:2px}
+.iskra-tm-calendar .iskra-tm-toolbar button{min-height:34px!important;padding:7px 10px!important;border-radius:0!important;font-size:11px!important;letter-spacing:.025em;background:#fff!important;color:#171a1f!important;border:1px solid #dfe1e3!important;box-shadow:none!important;font-weight:750!important;transform:none!important}
+.iskra-tm-calendar .iskra-tm-toolbar button:hover{background:#f1f2f4!important;transform:none!important}
+.iskra-tm-calendar .iskra-tm-views button.active{background:#17191d!important;color:#fff!important;border-color:#17191d!important}
+.iskra-tm-calendar .iskra-tm-nav{width:34px;min-width:34px!important}
+.iskra-tm-calendar .iskra-tm-today{margin-left:5px}
+.iskra-tm-calendar .iskra-tm-filters{display:flex;justify-content:space-between;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:16px 0 19px!important;border:0!important;background:transparent!important}
+.iskra-tm-calendar .iskra-tm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;flex:1 1 270px}
+.iskra-tm-calendar .iskra-tm-legend-item{display:inline-flex;align-items:center;gap:6px;color:#30343b;text-transform:uppercase;letter-spacing:.04em;font-size:10px;font-weight:750;white-space:nowrap}
+.iskra-tm-calendar .iskra-tm-legend-dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:0}
+.iskra-tm-calendar .iskra-tm-filter-label{display:flex;gap:7px;font-size:10px!important;font-weight:850!important;text-transform:uppercase;letter-spacing:.045em;color:#474b54}
+.iskra-tm-calendar .iskra-tm-filter{min-height:33px!important;border-radius:0!important;border:1px solid #e1e3e7!important;background:white!important;font-size:11px!important;color:#23262a;max-width:180px!important;padding:4px 24px 4px 8px!important}
+.iskra-tm-calendar .iskra-tm-cancel-filter{display:inline-flex;gap:7px;font-size:10px!important;text-transform:uppercase;font-weight:700;color:#52565e;letter-spacing:.03em}
+.iskra-tm-calendar .iskra-tm-cancel-filter input{accent-color:#16171a;width:13px;height:13px}
+.iskra-tm-calendar .iskra-tm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #d7d9de;border-left:0;background:#fff;border-radius:0;overflow:hidden}
+.iskra-tm-calendar .iskra-tm-weekday{display:flex;justify-content:center;align-items:center;background:#f8f8f7!important;border-bottom:1px solid #dadde1!important;border-right:1px solid #e2e4e6!important;color:#737880!important;text-transform:uppercase;font-weight:700;font-size:10px;letter-spacing:.1em;min-height:34px;padding:8px 0}
+.iskra-tm-calendar .iskra-tm-weekday:last-of-type{border-right:0}
+.iskra-tm-calendar .iskra-tm-day{min-width:0;min-height:113px!important;background:#fff!important;border-bottom:1px solid #dedfe2!important;border-right:1px solid #e2e3e7!important;padding:6px 6px 8px!important;transition:none!important}
+.iskra-tm-calendar .iskra-tm-day:nth-child(7n){border-right:0!important}
+.iskra-tm-calendar .iskra-tm-day:hover{background:#fbfbfa!important}
+.iskra-tm-calendar .iskra-tm-day.is-outside{background:#fafafa!important}
+.iskra-tm-calendar .iskra-tm-day-number{font-size:13px!important;font-weight:850!important;color:#161719!important;display:inline-flex;align-items:center;justify-content:center;width:22px!important;height:22px!important;line-height:1!important;margin-bottom:5px!important;border-radius:0!important;background:transparent!important}
+.iskra-tm-calendar .iskra-tm-day.is-outside .iskra-tm-day-number{color:#c3c4c6!important}
+.iskra-tm-calendar .iskra-tm-day.is-today{outline:2px solid #f04651;outline-offset:-2px;z-index:1;position:relative}
+.iskra-tm-calendar .iskra-tm-day.is-today .iskra-tm-day-number{color:#d62935!important}
+.iskra-tm-calendar .iskra-tm-event{
+ display:block;width:100%;min-width:0;background:transparent!important;
+ color:#181a1c!important;border:0!important;border-left:3px solid var(--sport-accent,#64748b)!important;
+ border-radius:0!important;padding:4px 5px 5px!important;margin:3px 0!important;
+ text-align:left;min-height:30px!important;box-shadow:none!important;transform:none!important;
+}
+.iskra-tm-calendar .iskra-tm-event:hover{background:var(--sport-surface,#f5f6f7)!important;box-shadow:none!important;transform:none!important}
+.iskra-tm-calendar .iskra-tm-event-time{display:block;font-size:9px;color:#747982;line-height:1.2;margin-bottom:3px;font-weight:600}
+.iskra-tm-calendar .iskra-tm-event-title{display:block;color:#13171c;font-size:10px!important;font-weight:850;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.iskra-tm-calendar .iskra-tm-event-compact-label{display:none}
+.iskra-tm-calendar .iskra-tm-event-status{display:inline-block;background:#e33c4a;color:#fff;font-size:8px;font-weight:850;line-height:1.2;padding:2px 4px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled{background:#fafafa!important;border-left-color:#c5c6c8!important;color:#9da1a7!important;opacity:.85}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled .iskra-tm-event-title{color:#9aa0a8!important;text-decoration:line-through}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled .iskra-tm-event-time{color:#b0b4b8;text-decoration:line-through}
+.iskra-tm-calendar .iskra-tm-content{min-height:130px}
+.iskra-tm-calendar .iskra-tm-grid-section{background:#fff}
+.iskra-tm-calendar .iskra-tm-compact-agenda{display:none}
+.iskra-tm-calendar .iskra-tm-editorial-agenda{padding:42px 0 65px;background:#fcfcfb}
+.iskra-tm-calendar .iskra-tm-editorial-agenda-top{border-top:2px solid #141619;padding:17px 0 17px}
+.iskra-tm-calendar .iskra-tm-agenda-kicker{font-family:Georgia,serif;font-style:italic;color:#85878a;font-size:12px}
+.iskra-tm-calendar .iskra-tm-editorial-agenda-heading{font-size:clamp(26px,4vw,48px)!important;line-height:1.1!important;color:#17191c!important;letter-spacing:-.05em;margin:8px 0 0!important}
+.iskra-tm-calendar .iskra-tm-agenda-row{width:100%;display:flex;align-items:center;gap:20px;min-height:79px;padding:10px 18px!important;border:0!important;border-left:3px solid var(--sport-accent,#64748b)!important;border-bottom:1px solid #e1e1e1!important;border-radius:0!important;background:#fff!important;color:#15171a!important;text-align:left;box-shadow:none;cursor:pointer}
+.iskra-tm-calendar .iskra-tm-agenda-row:hover{background:#f4f4f3!important}
+.iskra-tm-calendar .iskra-tm-agenda-date{width:45px;flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.iskra-tm-calendar .iskra-tm-agenda-date strong{font-size:23px;font-weight:850}
+.iskra-tm-calendar .iskra-tm-agenda-date small{font-family:Georgia,serif;font-style:italic;color:#7a7c82;font-size:11px;margin-top:3px}
+.iskra-tm-calendar .iskra-tm-agenda-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.iskra-tm-calendar .iskra-tm-agenda-info small{color:#7a7f87;font-size:10px;font-weight:600}
+.iskra-tm-calendar .iskra-tm-agenda-info strong{font-size:12px;font-weight:850;text-transform:uppercase;overflow-wrap:anywhere}
+.iskra-tm-calendar .iskra-tm-agenda-info em{color:#c52e3d;font-size:10px;text-transform:uppercase;font-style:normal;font-weight:850}
+.iskra-tm-calendar .iskra-tm-agenda-arrow{font-size:18px;color:#8f9297}
+.iskra-tm-calendar .iskra-tm-agenda-row.is-cancelled{opacity:.6}
+.iskra-tm-calendar .iskra-tm-list{background:#fff}
+.iskra-tm-calendar .iskra-tm-list-day h3{font-size:19px!important;color:#1b1b1c!important}
+.iskra-tm-calendar .iskra-tm-list-event{border-left-color:var(--sport-accent,#64748b)!important;border-radius:0!important;background:#fbfbfb!important}
+.iskra-tm-calendar .iskra-tm-loading,.iskra-tm-calendar .iskra-tm-error,.iskra-tm-calendar .iskra-tm-empty{padding:30px;color:#595d65}
+/* Popup redesigned as a white editorial panel with a colored accent bar. */
+.iskra-tm-overlay{background:rgba(15,18,24,.66)!important}
+.iskra-tm-dialog{width:min(580px,calc(100vw - 28px))!important;border:0!important;border-radius:13px!important;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.24)!important;background:#fff!important}
+.iskra-tm-dialog-head{background:#fff!important;border:0!important;border-top:5px solid var(--sport-accent,#64748b)!important;padding:36px 36px 22px!important;color:#14171c!important}
+.iskra-tm-dialog-head h3{color:#14171c!important;font-size:clamp(24px,4vw,35px)!important;font-weight:850!important;letter-spacing:-.04em!important;line-height:1.1!important}
+.iskra-tm-dialog-head .iskra-tm-dialog-date{color:#677181!important;font-size:13px!important}
+.iskra-tm-dialog .iskra-tm-pill{background:#f4f5f7!important;border:1px solid #e2e3e7!important;border-radius:0!important;color:#1b2028!important;text-transform:uppercase!important;letter-spacing:.04em;font-weight:750}
+.iskra-tm-dialog-body{padding:4px 36px 34px!important}
+.iskra-tm-dialog-data-item{border-radius:0!important;background:#f8f8f8!important;border:1px solid #e4e5e7!important}
+.iskra-tm-dialog .iskra-tm-details-link{background:#16191f!important;border-radius:0!important;color:#fff!important}
+.iskra-tm-dialog .iskra-tm-close{border-radius:0!important;background:#f5f5f5!important;box-shadow:none!important}
+@media(max-width:900px){
+ .iskra-tm-calendar .iskra-tm-intro-title{font-size:clamp(36px,6.5vw,65px)!important}
+ .iskra-tm-calendar .iskra-tm-day{min-height:91px!important;padding:5px 3px!important}
+ .iskra-tm-calendar .iskra-tm-event{padding:4px 3px!important}
+ .iskra-tm-calendar .iskra-tm-event-title{font-size:9px!important}
+ .iskra-tm-calendar .iskra-tm-legend{flex-basis:100%}
+}
+@media(max-width:640px){
+ .iskra-tm-calendar .iskra-tm-intro{padding:25px 0 14px}
+ .iskra-tm-calendar .iskra-tm-intro-title{font-size:clamp(33px,8vw,52px)!important}
+ .iskra-tm-calendar .iskra-tm-toolbar{grid-template-columns:1fr auto!important;gap:8px!important;padding:12px 0!important}
+ .iskra-tm-calendar .iskra-tm-period{grid-column:1/-1!important;grid-row:1!important;text-align:left!important;font-size:11px!important}
+ .iskra-tm-calendar .iskra-tm-tools{grid-column:1!important;grid-row:2!important}
+ .iskra-tm-calendar .iskra-tm-views{grid-column:2!important;grid-row:2!important}
+ .iskra-tm-calendar .iskra-tm-toolbar button{font-size:10px!important;padding:5px 7px!important;min-height:31px!important}
+ .iskra-tm-calendar .iskra-tm-filters{gap:10px;padding:12px 0!important}
+ .iskra-tm-calendar .iskra-tm-day{min-height:56px!important;padding:3px 2px!important}
+ .iskra-tm-calendar .iskra-tm-day-number{width:19px!important;height:19px!important;font-size:11px!important;margin-bottom:2px!important}
+ .iskra-tm-calendar .iskra-tm-event{min-height:15px!important;padding:2px!important;margin:2px 0!important}
+ .iskra-tm-calendar .iskra-tm-event-title,.iskra-tm-calendar .iskra-tm-event-time{display:none!important}
+ .iskra-tm-calendar .iskra-tm-event-compact-label{display:block!important;font-size:9px!important;color:#222!important;font-weight:750!important}
+ .iskra-tm-calendar .iskra-tm-weekday{font-size:9px!important;min-height:28px}
+ .iskra-tm-calendar .iskra-tm-compact-agenda{display:block}
+ .iskra-tm-calendar .iskra-tm-agenda-row{padding:8px 10px!important;gap:12px}
+ .iskra-tm-calendar .iskra-tm-editorial-agenda{padding:26px 0 40px}
+ .iskra-tm-dialog-head{padding:28px 22px 18px!important}
+ .iskra-tm-dialog-body{padding:5px 22px 25px!important}
+}
+
+/* Keep the wide option consistent with the earlier FREE shortcode behaviour. */
+.iskra-tm-calendar[data-wide="yes"]{width:min(1280px,calc(100vw - 32px));max-width:none}
+.iskra-tm-calendar[data-wide="no"]{width:100%;max-width:100%}
+
+
+/* v1.0.9 — actual class-based redesign, distinct from the earlier editorial reference.
+   Fully scoped, accessible, and generic for clubs (colors configurable in WP admin).
+   This is intentionally appended after previous style rules for safe upgrades. */
+.iskra-tm-calendar{
+ --it-brand-accent:#d7df23;--it-backdrop:#111a20;--it-head:#17242b;
+ --it-line:#e4e9ed;--it-text:#17232d;--it-muted:#61717c;
+ isolation:isolate;position:relative!important;z-index:0;
+ background:radial-gradient(ellipse at 86% 0%,rgba(211,228,48,.09),transparent 40%),var(--it-backdrop)!important;
+ padding:clamp(14px,3.4vw,48px)!important;
+ box-shadow:none!important;border-radius:0!important;
+ color:var(--it-text)!important;
+}
+/* The public wide shortcode breaks out of a theme's narrow content column. */
+.iskra-tm-calendar[data-wide="yes"]{
+ width:calc(100vw - 10px)!important;max-width:none!important;
+ left:50%!important;transform:translateX(-50%)!important;
+ margin:0 0 36px!important;
+}
+.iskra-tm-calendar[data-wide="no"]{
+ width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;
+ margin:0 auto 28px!important;padding:18px!important;
+}
+.iskra-tm-calendar .iskra-tm-wrap{
+ width:100%;max-width:1380px;margin:0 auto;background:#fff!important;
+ border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;
+ overflow:hidden!important;box-shadow:0 22px 65px rgba(0,0,0,.2)!important;
+}
+/* Original IskraCore-style charcoal hero with a flexible accent, not another club's giant grey title. */
+.iskra-tm-calendar .iskra-tm-intro{
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;
+ padding:clamp(26px,4vw,54px) clamp(22px,4vw,58px) clamp(25px,3vw,40px)!important;
+ background:radial-gradient(ellipse at 90% 15%,rgba(255,255,255,.055),transparent 42%),var(--it-head)!important;
+ color:#fff!important;border:0!important;min-height:220px;
+}
+.iskra-tm-calendar .iskra-tm-intro::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:5px;
+ background:var(--it-brand-accent);pointer-events:none;
+}
+.iskra-tm-calendar .iskra-tm-eyebrow{
+ display:flex;align-items:center;gap:11px;margin:0 0 19px!important;
+ font-family:inherit!important;font-size:12px!important;font-style:normal!important;
+ font-weight:800;letter-spacing:.14em!important;line-height:1.2;
+ text-transform:uppercase;color:var(--it-brand-accent)!important;
+}
+.iskra-tm-calendar .iskra-tm-eyebrow::before{
+ content:"";display:block;width:24px;height:2px;background:var(--it-brand-accent);
+}
+.iskra-tm-calendar .iskra-tm-intro-title{
+ margin:0!important;font-family:inherit!important;
+ font-size:clamp(36px,4.6vw,65px)!important;font-weight:850!important;
+ line-height:1.06!important;letter-spacing:-.05em!important;color:#fff!important;
+ text-transform:none!important;text-shadow:none!important;
+}
+.iskra-tm-calendar .iskra-tm-intro-subtitle{
+ display:block!important;color:#fff!important;opacity:1!important;
+ font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;
+}
+.iskra-tm-calendar .iskra-tm-intro-description{
+ max-width:750px;margin:16px 0 0!important;
+ color:#c8d4db!important;font-size:clamp(13px,1.3vw,16px)!important;
+ line-height:1.65!important;font-weight:400!important;
+}
+.iskra-tm-calendar .iskra-tm-intro-metrics{
+ display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:27px;
+ padding:15px 0 0;border-top:1px solid rgba(255,255,255,.18);width:100%;
+}
+.iskra-tm-calendar .iskra-tm-intro-month{
+ display:inline-flex!important;align-items:center;gap:9px;
+ color:#fff!important;font-size:12px!important;font-weight:800!important;
+ line-height:1.3;text-transform:uppercase;letter-spacing:.08em!important;
+}
+.iskra-tm-calendar .iskra-tm-intro-month::before{
+ content:"";width:8px;height:8px;display:inline-block;flex:none;
+ border-radius:50%;background:var(--it-brand-accent);
+}
+.iskra-tm-calendar .iskra-tm-intro-meta{
+ margin:0!important;text-align:left!important;font-size:11px!important;
+ font-weight:750!important;letter-spacing:.09em!important;color:#b9c9d4!important;
+}
+/* White controls + color-accented buttons. */
+.iskra-tm-calendar .iskra-tm-toolbar{
+ display:grid!important;grid-template-columns:1fr auto 1fr!important;gap:12px!important;
+ align-items:center!important;padding:21px clamp(15px,3vw,36px)!important;
+ border-bottom:1px solid var(--it-line)!important;background:#fff!important;
+}
+.iskra-tm-calendar .iskra-tm-period{font-size:14px!important;font-weight:800!important;color:#243340!important;letter-spacing:0!important}
+.iskra-tm-calendar .iskra-tm-toolbar button{
+ min-height:38px!important;padding:8px 13px!important;border-radius:9px!important;
+ border:1px solid #dfe5e9!important;background:#fff!important;color:#253541!important;
+ font-size:12px!important;font-weight:750!important;transition:background .16s ease,color .16s ease!important;
+}
+.iskra-tm-calendar .iskra-tm-toolbar button:hover{background:#f1f5f2!important;border-color:#a9b8bf!important}
+.iskra-tm-calendar .iskra-tm-views button.active{
+ background:var(--it-head)!important;color:var(--it-brand-accent)!important;border-color:var(--it-head)!important;
+ box-shadow:inset 0 -3px 0 var(--it-brand-accent)!important;
+}
+.iskra-tm-calendar .iskra-tm-filters{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px 20px!important;padding:17px clamp(15px,3vw,36px)!important;
+ background:#f7f9f9!important;border-bottom:1px solid var(--it-line)!important;
+}
+.iskra-tm-calendar .iskra-tm-legend{display:flex;align-items:center;gap:11px 18px;flex-wrap:wrap;flex:1 1 270px}
+.iskra-tm-calendar .iskra-tm-legend-item{font-size:10px!important;letter-spacing:.03em!important;font-weight:700!important;color:#485660!important;text-transform:none!important}
+.iskra-tm-calendar .iskra-tm-legend-dot{width:9px;height:9px;border-radius:50%!important}
+.iskra-tm-calendar .iskra-tm-filter-label,.iskra-tm-calendar .iskra-tm-cancel-filter{
+ font-size:11px!important;letter-spacing:0!important;font-weight:700!important;
+ color:#475661!important;text-transform:none!important;
+}
+.iskra-tm-calendar .iskra-tm-filter{
+ min-height:36px!important;max-width:220px!important;background:#fff!important;
+ border:1px solid #d4dde2!important;border-radius:8px!important;font-size:12px!important;
+}
+.iskra-tm-calendar .iskra-tm-cancel-filter input{accent-color:var(--it-head);width:15px;height:15px}
+/* Rounded, tinted events with sport colors; no copied editorial uppercase text blocks. */
+.iskra-tm-calendar .iskra-tm-grid{background:#fff!important;border-top:0!important}
+.iskra-tm-calendar .iskra-tm-weekday{
+ background:#edf2f4!important;color:#667682!important;border-color:#dbe3e7!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.055em!important;min-height:40px!important;
+}
+.iskra-tm-calendar .iskra-tm-day{
+ background:#fff!important;border-color:#e3e9ed!important;
+ min-height:120px!important;padding:8px 8px 12px!important;
+}
+.iskra-tm-calendar .iskra-tm-day.is-outside{background:#f8fafb!important}
+.iskra-tm-calendar .iskra-tm-day:hover{background:#f7fafb!important}
+.iskra-tm-calendar .iskra-tm-day-number{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:27px!important;width:27px!important;height:27px!important;
+ margin-bottom:7px!important;font-size:12px!important;font-weight:850!important;
+ border-radius:50%!important;color:#21313d!important;
+}
+.iskra-tm-calendar .iskra-tm-day.is-today{outline:2px solid var(--it-brand-accent)!important;outline-offset:-2px!important;background:#fafbed!important}
+.iskra-tm-calendar .iskra-tm-day.is-today .iskra-tm-day-number{color:#172126!important;background:var(--it-brand-accent)!important}
+.iskra-tm-calendar .iskra-tm-event{
+ display:flex!important;flex-direction:column!important;gap:3px!important;
+ background:#f3f6f7!important;color:#1b2b35!important;
+ border:1px solid #e5ebee!important;border-left:3px solid var(--sport-accent,#64748b)!important;
+ border-radius:8px!important;padding:7px 8px!important;
+ text-transform:none!important;min-height:42px!important;cursor:pointer!important;
+ transition:background .14s ease,box-shadow .14s ease!important;
+}
+.iskra-tm-calendar .iskra-tm-event:hover{background:var(--sport-surface,#eaf2f4)!important;box-shadow:0 4px 12px rgba(10,25,30,.09)!important}
+.iskra-tm-calendar .iskra-tm-event-title{
+ font-size:11px!important;font-weight:800!important;line-height:1.3!important;
+ color:#1e2d38!important;letter-spacing:0!important;text-transform:none!important;
+}
+.iskra-tm-calendar .iskra-tm-event-time{display:block;color:#667784!important;font-size:10px!important;margin:0!important;order:2}
+.iskra-tm-calendar .iskra-tm-event-status{align-self:flex-start;border-radius:3px;background:#b8323d!important;color:#fff!important;font-size:9px!important}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled{background:#fff5f5!important;border-left-color:#c23d49!important;opacity:.8}
+.iskra-tm-calendar .iskra-tm-event.is-cancelled .iskra-tm-event-title{color:#a52d3a!important}
+/* Secondary program section has distinct design and stays functional. */
+.iskra-tm-calendar .iskra-tm-editorial-agenda{
+ padding:34px clamp(16px,3vw,40px) 44px!important;background:#f7f9fa!important;
+}
+.iskra-tm-calendar .iskra-tm-editorial-agenda-top{
+ padding:16px 0 20px!important;border-top:3px solid var(--it-brand-accent)!important;
+}
+.iskra-tm-calendar .iskra-tm-agenda-kicker{
+ color:#657681!important;font-family:inherit!important;font-size:11px!important;
+ font-style:normal!important;font-weight:750!important;letter-spacing:.07em!important;text-transform:uppercase!important;
+}
+.iskra-tm-calendar .iskra-tm-editorial-agenda-heading{
+ font-size:clamp(25px,3vw,34px)!important;color:#192933!important;
+ letter-spacing:-.035em!important;line-height:1.2!important;
+}
+.iskra-tm-calendar .iskra-tm-agenda-row{
+ border:1px solid #dde5e9!important;border-left:4px solid var(--sport-accent,#64748b)!important;
+ background:#fff!important;border-radius:10px!important;margin:0 0 9px!important;
+ padding:13px 15px!important;min-height:70px!important;box-shadow:none!important;
+}
+.iskra-tm-calendar .iskra-tm-agenda-row:hover{background:#f0f5f6!important}
+.iskra-tm-calendar .iskra-tm-agenda-info strong{font-size:13px!important;color:#182a36!important;text-transform:none!important;letter-spacing:0!important}
+.iskra-tm-calendar .iskra-tm-agenda-info small{font-size:11px!important;color:#6b7b84!important}
+.iskra-tm-calendar .iskra-tm-list-event{border-radius:8px!important;background:#f8fafb!important}
+/* Modal keeps its white accessibility-friendly layout with configurable accent. */
+.iskra-tm-dialog .iskra-tm-details-link{background:#17242b!important;border-radius:8px!important;color:#fff!important}
+.iskra-tm-dialog .iskra-tm-details-link:hover{background:#263942!important}
+@media(max-width:900px){
+ .iskra-tm-calendar .iskra-tm-intro{min-height:0!important}
+ .iskra-tm-calendar .iskra-tm-day{min-height:90px!important;padding:6px 5px!important}
+ .iskra-tm-calendar .iskra-tm-event{padding:5px 5px!important;min-height:33px!important}
+ .iskra-tm-calendar .iskra-tm-event-title{font-size:10px!important}
+}
+@media(max-width:640px){
+ .iskra-tm-calendar[data-wide="yes"]{width:calc(100vw - 4px)!important}
+ .iskra-tm-calendar{padding:10px!important}
+ .iskra-tm-calendar .iskra-tm-wrap{border-radius:13px!important}
+ .iskra-tm-calendar .iskra-tm-intro{padding:25px 20px 24px!important}
+ .iskra-tm-calendar .iskra-tm-intro-title{font-size:clamp(30px,8vw,43px)!important}
+ .iskra-tm-calendar .iskra-tm-intro-description{font-size:13px!important}
+ .iskra-tm-calendar .iskra-tm-intro-metrics{margin-top:19px}
+ .iskra-tm-calendar .iskra-tm-toolbar{
+  display:grid!important;grid-template-columns:1fr auto!important;gap:9px!important;
+  padding:13px 12px!important;
+ }
+ .iskra-tm-calendar .iskra-tm-period{grid-column:1/-1!important;grid-row:1!important;text-align:left!important;font-size:12px!important}
+ .iskra-tm-calendar .iskra-tm-tools{grid-column:1!important;grid-row:2!important}
+ .iskra-tm-calendar .iskra-tm-views{grid-column:2!important;grid-row:2!important}
+ .iskra-tm-calendar .iskra-tm-toolbar button{min-height:31px!important;padding:6px 8px!important;font-size:10px!important}
+ .iskra-tm-calendar .iskra-tm-filters{padding:12px!important;gap:10px!important}
+ .iskra-tm-calendar .iskra-tm-day{min-height:59px!important;padding:3px 3px!important}
+ .iskra-tm-calendar .iskra-tm-day-number{font-size:10px!important;width:20px!important;height:20px!important;min-width:20px!important;margin-bottom:3px!important}
+ .iskra-tm-calendar .iskra-tm-weekday{min-height:30px!important;font-size:9px!important}
+ .iskra-tm-calendar .iskra-tm-event{min-height:18px!important;padding:3px 3px!important;border-radius:5px!important}
+ .iskra-tm-calendar .iskra-tm-event-title,.iskra-tm-calendar .iskra-tm-event-time{display:none!important}
+ .iskra-tm-calendar .iskra-tm-event-compact-label{display:block!important;font-size:10px!important;color:#263540!important}
+ .iskra-tm-calendar .iskra-tm-editorial-agenda{padding:25px 12px 28px!important}
+}
+
+/* Narrow displays already include the full accessible agenda below the grid. */
+.iskra-tm-calendar.iskra-tm-compact .iskra-tm-editorial-agenda{display:none!important}

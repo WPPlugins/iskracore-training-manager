@@ -26,7 +26,10 @@ final class Iskra_TM_Core {
         flush_rewrite_rules(); // Never erase content or settings when deactivating.
     }
     public static function init() {
+        Iskra_TM_I18n::init();
         Iskra_TM_Trainings::init();
+        Iskra_TM_Colors::init();
+        Iskra_TM_Appearance::init();
         // WP replaces plugin files without necessarily running activation hooks.
         add_action( 'init', array( __CLASS__, 'maybe_seed_sports' ), 20 );
         Iskra_TM_Calendar::init();

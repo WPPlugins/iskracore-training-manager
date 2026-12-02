@@ -4,7 +4,7 @@ Tags: training calendar, sports, scheduling, fitness, events
 Requires at least: 6.2
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.0.5
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,40 @@ No. Deactivating the plugin does not remove posts or training metadata.
 3. Dedicated Training Details page with complete session information.
 4. WordPress administration screen for managing training sessions.
 
+= Can clubs design their own training detail page? =
+
+Yes. Use the built-in editorial or simple detail layout, with an optional featured image, excerpt, rich description and map link. For complete design freedom, create a normal WordPress Page with Gutenberg blocks and paste its URL into the training's Custom details page field. Optionally add the `[iskra_tm_training_facts]` shortcode on that Page to display the clicked session's date, time, coach and location automatically. The calendar passes the training and date in the URL. The WordPress training editor itself remains the Classic Editor to preserve existing schedule and exception saving.
+
 == Changelog ==
+
+= 1.0.9 =
+* Redesigned public calendar using the plugin's actual CSS classes: brand-neutral charcoal header, compact title, white calendar panel and accent navigation.
+* Added a new Calendar appearance page with optional accent, outer background and header color settings for different club brands.
+* Refreshed event cards, month grid and upcoming-session agenda while preserving sport-specific event colors.
+* Removed the oversized grey editorial month title and kept German-language labels, responsive views and existing FREE/PRO functionality.
+
+
+= 1.0.8 =
+* Replace the old blue Training Details card with an editorial single-training page and optional simple light layout.
+* Add optional featured image, manual summary and link to location maps.
+* Allow clubs to link an individual training to a fully custom on-site WordPress Page.
+* Add the `[iskra_tm_training_facts]` shortcode for current-session data on custom Gutenberg pages.
+* Preserve date-specific recurring exceptions, cancellations, sport colors and Free/PRO separation.
+
+
+
+= 1.0.7 =
+* Redesigned public calendar with editorial month header, sport legend, compact event grid and upcoming-session agenda.
+* Localized default sport labels and completed German taxonomy interface labels.
+* Preserved sports color selection, recurring events, filters and public details.
+
+
+= 1.0.6 =
+* Add configurable colors for every sport taxonomy term, including custom sports.
+* Refresh calendar, popup and training details visual styling.
+* Add built-in German translations for frontend and administration.
+* Retain existing training, recurrence, PRO preview and security behavior.
+
 
 = 1.0.5 =
 * Add a direct Buy PRO link to Freemius checkout on the optional premium preview screens.

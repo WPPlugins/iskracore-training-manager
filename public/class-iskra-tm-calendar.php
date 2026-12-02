@@ -73,8 +73,10 @@ final class Iskra_TM_Calendar {
                 $weeks = (int) ceil( $days / 7 );
                 $first = $first->modify( '+' . $weeks . ' weeks' );
             }
-            $sports = wp_get_post_terms( $post->ID, Iskra_TM_Trainings::TAX, array( 'fields' => 'names' ) );
-            $sport = ! is_wp_error( $sports ) && $sports ? $sports[0] : '';
+            $sports = wp_get_post_terms( $post->ID, Iskra_TM_Trainings::TAX );
+            $sport_term = ! is_wp_error( $sports ) && $sports ? $sports[0] : false;
+            $sport = $sport_term ? $sport_term->name : '';
+            $sport_color = $sport_term ? Iskra_TM_Colors::get( $sport_term ) : '#64748b';
             $exceptions = get_post_meta( $post->ID, $prefix . 'exceptions', true );
             if ( ! is_array( $exceptions ) ) { $exceptions = array(); }
             for ( $d = $first; $d <= $last && $d <= $end; $d = $d->modify( '+7 days' ) ) {
@@ -94,10 +96,11 @@ final class Iskra_TM_Calendar {
                         'end' => $effective_end,
                         'title' => get_the_title( $post ),
                         'sport' => $sport,
+                        'sport_color' => $sport_color,
                         'coach' => $effective_coach,
                         'location' => $effective_location,
                         'description' => wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 45 ),
-                        'url' => add_query_arg( 'iskra_tm_date', $d->format( 'Y-m-d' ), get_permalink( $post ) ),
+                        'url' => add_query_arg( Iskra_TM_Details::custom_page_url( $post->ID ) ? array( 'iskra_tm_training' => $post->ID, 'iskra_tm_date' => $d->format( 'Y-m-d' ) ) : array( 'iskra_tm_date' => $d->format( 'Y-m-d' ) ), Iskra_TM_Details::custom_page_url( $post->ID ) ?: get_permalink( $post ) ),
                     );
                     if ( count( $events ) >= 1000 ) { break 2; }
                 }
@@ -117,13 +120,22 @@ final class Iskra_TM_Calendar {
         wp_enqueue_script( 'iskra-tm-calendar', plugins_url( 'public/assets/calendar.js', ISKRA_TM_FILE ), array(), ISKRA_TM_VERSION, true );
         $sport_terms = get_terms( array( 'taxonomy' => Iskra_TM_Trainings::TAX, 'hide_empty' => false ) );
         $sport_options = array();
-        if ( ! is_wp_error( $sport_terms ) ) { foreach ( $sport_terms as $term ) { $sport_options[] = $term->name; } }
+        $sport_colors = array();
+        if ( ! is_wp_error( $sport_terms ) ) { foreach ( $sport_terms as $term ) { $sport_options[] = $term->name; $sport_colors[ $term->name ] = Iskra_TM_Colors::get( $term ); } }
         wp_add_inline_script( 'iskra-tm-calendar', 'window.IskraTMCalendarConfig = ' . wp_json_encode( array(
             'endpoint' => esc_url_raw( rest_url( 'iskra-tm/v1/calendar' ) ),
-            'locale' => determine_locale(),
+            'locale' => get_locale(),
             'today' => current_datetime()->format( 'Y-m-d' ),
             'sports' => $sport_options,
+            'sportColors' => $sport_colors,
             'strings' => array(
+                'eyebrow' => __( 'Club training calendar', 'iskracore-training-manager' ),
+                'calendarTitle' => __( 'Training & Events', 'iskracore-training-manager' ),
+                'calendarSubtitle' => __( 'Training sessions, competitions and club events at a glance.', 'iskracore-training-manager' ),
+                'headline' => __( 'Training & Events.', 'iskracore-training-manager' ),
+                'sessionSingular' => __( 'session', 'iskracore-training-manager' ),
+                'sessionPlural' => __( 'sessions', 'iskracore-training-manager' ),
+                'nextSessions' => __( 'Upcoming sessions', 'iskracore-training-manager' ),
                 'month' => __( 'Month', 'iskracore-training-manager' ),
                 'week' => __( 'Week', 'iskracore-training-manager' ),
                 'list' => __( 'List', 'iskracore-training-manager' ),
@@ -144,6 +156,8 @@ final class Iskra_TM_Calendar {
                 'cancelled' => __( 'Cancelled', 'iskracore-training-manager' ),
             ),
         ) ) . ';', 'before' );
-        return '<div class="iskra-tm-calendar" data-view="' . esc_attr( $view ) . '" data-wide="' . esc_attr( $wide ) . '"><div class="iskra-tm-loading">' . esc_html__( 'Loading trainings…', 'iskracore-training-manager' ) . '</div></div>';
+        $appearance = Iskra_TM_Appearance::get();
+        $inline_colors = '--it-brand-accent:' . $appearance['accent'] . ';--it-backdrop:' . $appearance['background'] . ';--it-head:' . $appearance['header'] . ';';
+        return '<div class="iskra-tm-calendar" data-view="' . esc_attr( $view ) . '" data-wide="' . esc_attr( $wide ) . '" style="' . esc_attr( $inline_colors ) . '"><div class="iskra-tm-loading">' . esc_html__( 'Loading trainings…', 'iskracore-training-manager' ) . '</div></div>';
     }
 }

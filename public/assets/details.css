@@ -1,58 +1,70 @@
-/* Training details inside the active WordPress theme; no external dependencies. */
-.iskra-tm-single{box-sizing:border-box;width:100%;max-width:880px;margin:0 auto 2.5rem;background:#fff;color:#17233f;border:1px solid #e1e7f0;border-radius:18px;overflow:hidden;box-shadow:0 14px 48px rgba(21,37,70,.08);font-family:inherit}
-.iskra-tm-single *{box-sizing:border-box}
-.iskra-tm-single-head{padding:32px 38px 26px;background:linear-gradient(115deg,#101e43,#243b83);color:#fff}
-.iskra-tm-single-eyebrow{display:block;color:#a9cbff;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:12px;margin-bottom:16px}
-.iskra-tm-single-sport,.iskra-tm-single-cancelled{display:inline-block;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700;margin:0 8px 13px 0;background:#d7f8e9;color:#086644}
-.iskra-tm-single-cancelled{background:#fee2e2;color:#991b1b}
-.iskra-tm-single-title{font-size:clamp(27px,4vw,40px)!important;font-weight:750!important;line-height:1.2!important;letter-spacing:-.035em;margin:0 0 10px!important;color:#fff!important}
-.iskra-tm-single-subtitle{color:#b9c9e6!important;margin:0!important;font-size:15px}
-.iskra-tm-single-body{padding:32px 38px 38px}
-.iskra-tm-single-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.iskra-tm-single-field{background:#f6f8fc;border:1px solid #e9edf5;border-radius:12px;padding:18px 20px;min-width:0}
-.iskra-tm-single-field-label{display:block;color:#687893;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:7px}
-.iskra-tm-single-field-value{display:block;font-size:17px;color:#152440;font-weight:650;overflow-wrap:anywhere}
-.iskra-tm-single-repeat{color:#536987;font-size:14px;margin:18px 0 0}
-.iskra-tm-single-description{border-top:1px solid #e8edf5;margin-top:28px;padding-top:22px;color:#33445f;line-height:1.65}
-.iskra-tm-single-description h3{margin:0 0 12px;color:#17233f;font-size:21px;font-weight:700}
-.iskra-tm-single-description p:last-child{margin-bottom:0}
-.iskra-tm-single-notice{border-radius:10px;background:#fff1f2;border:1px solid #fecdd3;padding:13px 16px;color:#9f1239;font-weight:700;margin:0 0 22px}
-@media(max-width:620px){.iskra-tm-single-head{padding:24px 22px}.iskra-tm-single-body{padding:24px 22px}.iskra-tm-single-grid{grid-template-columns:1fr}.iskra-tm-single-title{font-size:29px!important}}
+/* v1.0.8: self-contained, editorial training details; no theme post header duplication. */
+.iskra-tm-training-main{display:block;width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
+.iskra-tm-training-main *{box-sizing:border-box}
+.iskra-tm-detail{--tm-accent:#16a34a;display:block;width:100%;margin:0;color:#14181b;background:#faf9f6;font-family:inherit;line-height:1.55}
+.iskra-tm-detail .iskra-tm-detail-container{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.iskra-tm-detail-hero{position:relative;isolation:isolate;overflow:hidden;background:#101517;color:#fff;min-height:360px}
+.iskra-tm-detail-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(8,13,16,.91),rgba(8,13,16,.6) 65%,rgba(8,13,16,.65));pointer-events:none}
+.iskra-tm-detail-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 75% 16%,#30393a,transparent 58%),#121516;pointer-events:none}
+.iskra-tm-detail-photo{position:absolute;inset:0;z-index:-2}
+.iskra-tm-detail-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.6) brightness(.66)}
+.iskra-tm-detail-hero-content{padding-top:76px;padding-bottom:61px;position:relative}
+.iskra-tm-detail-overline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#d9dedb}
+.iskra-tm-detail-overline i,.iskra-tm-detail-section-label i{display:inline-block;width:25px;height:3px;background:var(--tm-accent);flex:none}
+.iskra-tm-detail-title{font-size:clamp(39px,5.6vw,78px)!important;letter-spacing:-.05em!important;line-height:1.05!important;max-width:980px;color:inherit!important;font-weight:800!important;margin:17px 0 0!important;overflow-wrap:anywhere}
+.iskra-tm-detail-lead{font-size:clamp(15px,1.3vw,18px);max-width:780px;margin:21px 0 0;color:#d5dcdb;line-height:1.7}
+.iskra-tm-detail-hero-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:42px;padding-top:23px;border-top:1px solid rgba(255,255,255,.25)}
+.iskra-tm-detail-meta-item{padding:10px 24px 12px;border-left:1px solid rgba(255,255,255,.23);min-width:0}
+.iskra-tm-detail-meta-item:first-child{border-left:0;padding-left:0}
+.iskra-tm-detail-meta-item small{display:block;font-size:10px;color:#b9c9c4;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
+.iskra-tm-detail-meta-item strong{display:block;font-size:clamp(13px,1.2vw,17px);font-weight:750;color:#fff;line-height:1.4;overflow-wrap:anywhere}
+.iskra-tm-detail-back{display:inline-flex!important;margin-top:30px;font-size:13px;font-weight:700;color:#f5fff9!important;text-decoration:none!important}
+.iskra-tm-detail-back:hover{text-decoration:underline!important}
+.iskra-tm-detail-cancelled{display:inline-block;background:#d93337;color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:750;padding:7px 12px;margin-top:17px}
+.iskra-tm-detail-main{padding:65px 0 100px;background:#faf9f6}
+.iskra-tm-detail-columns{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(270px,.83fr);align-items:start;gap:44px}
+.iskra-tm-detail-article{min-width:0;background:#fff;border-left:4px solid var(--tm-accent);padding:35px 38px;box-shadow:0 10px 30px rgba(13,22,25,.03)}
+.iskra-tm-detail-section-label{display:flex;align-items:center;gap:10px;margin-bottom:19px;color:#66736c;letter-spacing:.06em;font-size:12px;font-weight:700;text-transform:uppercase}
+.iskra-tm-detail-richtext{color:#2c3331;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.iskra-tm-detail-richtext h2,.iskra-tm-detail-richtext h3{line-height:1.2;color:#151c19;letter-spacing:-.025em;margin:28px 0 15px}
+.iskra-tm-detail-richtext p{margin:0 0 17px}
+.iskra-tm-detail-richtext img{max-width:100%;height:auto;border-radius:4px}
+.iskra-tm-detail-richtext figure,.iskra-tm-detail-richtext iframe,.iskra-tm-detail-richtext video{max-width:100%}
+.iskra-tm-detail-richtext a{color:#23623d;text-underline-offset:3px}
+.iskra-tm-detail-richtext ul,.iskra-tm-detail-richtext ol{padding-left:24px}
+.iskra-tm-detail-richtext .wp-block-embed,.iskra-tm-detail-richtext .wp-block-image{max-width:100%}
+.iskra-tm-detail-empty{color:#7b8580}
+.iskra-tm-detail-aside{min-width:0}
+.iskra-tm-detail-side-card{background:#fff;border:1px solid #e8e9e2;padding:27px 28px}
+.iskra-tm-detail-side-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#69736c;border-bottom:1px solid #e7e8e2;padding-bottom:17px;margin-bottom:17px}
+.iskra-tm-detail-sport{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:750;margin:0 0 9px;color:#26342b}
+.iskra-tm-detail-sport i{height:10px;width:10px;background:var(--tm-accent);display:inline-block}
+.iskra-tm-detail-side-row{border-bottom:1px solid #e7e8e2;padding:16px 0}
+.iskra-tm-detail-side-row:last-child{border-bottom:0}
+.iskra-tm-detail-side-row small{display:block;font-weight:600;letter-spacing:.07em;color:#66716b;text-transform:uppercase;font-size:11px;margin-bottom:5px}
+.iskra-tm-detail-side-row strong{display:block;color:#18221c;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.iskra-tm-detail-side-link{display:block;background:#16201a;color:#fff!important;padding:12px 14px;text-decoration:none!important;text-align:center;font-size:12px;letter-spacing:.02em;font-weight:750;margin:13px 0}
+.iskra-tm-detail-side-link:hover{background:#344a3c}
+.iskra-tm-detail-notice{padding:15px 20px;margin:0 0 22px;background:#fff3f2;color:#a82026;border-left:3px solid #d93337}
+/* Alternative lightweight mode uses a bright editorial header, not the old blue card. */
+.iskra-tm-detail--simple .iskra-tm-detail-hero{background:#fff;color:#161b18;min-height:0;border-bottom:1px solid #e4e6df}
+.iskra-tm-detail--simple .iskra-tm-detail-hero::before,.iskra-tm-detail--simple .iskra-tm-detail-hero::after{display:none}
+.iskra-tm-detail--simple .iskra-tm-detail-hero-content{padding-top:55px;padding-bottom:46px}
+.iskra-tm-detail--simple .iskra-tm-detail-overline{color:#557064}
+.iskra-tm-detail--simple .iskra-tm-detail-lead{color:#515e55}
+.iskra-tm-detail--simple .iskra-tm-detail-hero-meta{border-color:#e0e5df}
+.iskra-tm-detail--simple .iskra-tm-detail-meta-item{border-color:#e0e5df}
+.iskra-tm-detail--simple .iskra-tm-detail-meta-item strong{color:#19231e}
+.iskra-tm-detail--simple .iskra-tm-detail-meta-item small{color:#65776b}
+.iskra-tm-detail--simple .iskra-tm-detail-back{color:#325e3f!important}
+@media (max-width:920px){.iskra-tm-detail-hero-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}.iskra-tm-detail-meta-item:nth-child(3){border-left:0;padding-left:0}.iskra-tm-detail-columns{grid-template-columns:1fr;gap:25px}}
+@media (max-width:600px){.iskra-tm-detail .iskra-tm-detail-container{width:calc(100% - 34px)}.iskra-tm-detail-hero-content{padding-top:48px;padding-bottom:43px}.iskra-tm-detail-title{font-size:clamp(36px,10vw,56px)!important}.iskra-tm-detail-hero-meta{margin-top:27px}.iskra-tm-detail-meta-item{padding:8px 12px}.iskra-tm-detail-meta-item:nth-child(odd){padding-left:0}.iskra-tm-detail-main{padding:28px 0 65px}.iskra-tm-detail-article{padding:24px 22px}.iskra-tm-detail-side-card{padding:23px}}
 
-
-/* The details card owns the title and metadata on single training pages.
-   Hide duplicate headings/bylines supplied by common classic and block themes.
-   Scoped to this plugin's singular post type; the site header and other posts
-   are left untouched. */
-body.single-iskra_tm_training .entry-header,
-body.single-iskra_tm_training .entry-meta,
-body.single-iskra_tm_training .post-meta-wrapper,
-body.single-iskra_tm_training .post-meta-single,
-body.single-iskra_tm_training .post-meta-single-top,
-body.single-iskra_tm_training .post-meta-single-bottom,
-body.single-iskra_tm_training .post-author,
-body.single-iskra_tm_training .byline,
-body.single-iskra_tm_training .posted-on,
-body.single-iskra_tm_training .entry-footer,
-body.single-iskra_tm_training .post-meta,
-body.single-iskra_tm_training .wp-block-post-title,
-body.single-iskra_tm_training .wp-block-post-author,
-body.single-iskra_tm_training .wp-block-post-author-name,
-body.single-iskra_tm_training .wp-block-post-author-biography,
-body.single-iskra_tm_training .wp-block-post-date,
-body.single-iskra_tm_training .wp-block-post-terms,
-body.single-iskra_tm_training .wp-block-post-featured-image + .wp-block-post-title {
-  display:none!important;
-}
-
-/* Twenty Twenty and similar classic themes add a large top gap to the post
-   content even if their duplicated entry heading is hidden. Limit spacing
-   changes strictly to the Training Manager single-post view. */
-body.single-iskra_tm_training .post-inner { padding-top: 0 !important; }
-body.single-iskra_tm_training article .entry-content { margin-top: 0 !important; }
-body.single-iskra_tm_training .iskra-tm-single { margin-top: 0; }
-
-/* Dedicated theme-independent training details template. */
-.iskra-tm-training-main { width:100%; max-width:1080px; margin:0 auto; padding:42px 20px 65px; box-sizing:border-box; }
-.iskra-tm-training-main .iskra-tm-single { margin-top:0; margin-bottom:0; }
-@media(max-width:620px) { .iskra-tm-training-main {padding:22px 14px 45px;} }
+/* Selected-date facts shortcode on a completely custom WordPress Page. */
+.iskra-tm-facts{border:1px solid #dfe5dc;border-left:4px solid #26804b;padding:24px 28px;background:#fff;margin:25px 0;font-family:inherit;color:#19251c}
+.iskra-tm-facts-heading{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:22px}
+.iskra-tm-facts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.iskra-tm-facts-grid>div{border-top:1px solid #e8eee8;padding-top:13px}
+.iskra-tm-facts-grid small{display:block;color:#69756c;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.iskra-tm-facts-grid strong{display:block;margin-top:5px;font-weight:750;font-size:15px}
+@media(max-width:600px){.iskra-tm-facts{padding:18px}.iskra-tm-facts-grid{grid-template-columns:1fr}}
